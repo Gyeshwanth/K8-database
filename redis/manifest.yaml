@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: StatefulSet
+metadata:
+  name: redis
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: redis
+    tier: database
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: roboshop
+      component: redis
+      tier: database
+  serviceName: "redis-headless"
+  template:
+    metadata:
+      project: roboshop
+      component: redis
+      tier: database
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.0
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
