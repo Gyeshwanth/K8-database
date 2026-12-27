@@ -32,9 +32,10 @@ spec:
       tier: backend
   template:
     metadata:
-      project: roboshop
-      component: shipping
-      tier: backend
+      labels:
+        project: roboshop
+        component: user
+        tier: backend
     spec:
       containers:
         - name: payment
