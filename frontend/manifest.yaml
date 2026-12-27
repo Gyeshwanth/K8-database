@@ -83,7 +83,7 @@ metadata:
     project: roboshop
     tier: web
 spec:
-  replicas: 1
+  replicas: 2
   # These are the labels replica set use to create pod replicas, this should match pod labels
   selector:
     matchLabels:
@@ -151,7 +151,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: frontend
-  minReplicas: 1
+  minReplicas: 2
   maxReplicas: 10
   metrics:
     - type: Resource
