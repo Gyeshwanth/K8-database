@@ -22,9 +22,10 @@ metadata:
 spec:
   replicas: 2
   selector:
-    project: roboshop
-    component: redis
-    tier: database
+    matchLabels:
+      project: roboshop
+      component: redis
+      tier: database
   serviceName: "mysql-headless"
   template:
     metadata:
