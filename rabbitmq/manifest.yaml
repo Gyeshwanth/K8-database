@@ -14,11 +14,13 @@ spec:
       project: roboshop
       component: rabbitmq
       tier: database
+  serviceName: "rabbitmq-headless"
   template:
     metadata:
-      project: roboshop
-      component: rabbitmq
-      tier: database
+      labels:
+        project: roboshop
+        component: rabbitmq
+        tier: database
     spec:
       containers:
         - name: rabbitmq
