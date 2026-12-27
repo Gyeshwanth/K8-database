@@ -41,7 +41,8 @@ spec:
         - name: payment
           image: yeshwanthgosi/payment:v1
           envFrom:
-            name: payment
+            - configMapRef:
+                  name: payment
           resources:
             requests:
                cpu: "50m"
