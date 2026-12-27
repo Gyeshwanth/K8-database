@@ -49,7 +49,7 @@ spec:
               cpu: "100m"
               memory: "256Mi"
 ---
-apiVersion:
+apiVersion: v1
 kind: Service
 metadata:
   name: user
