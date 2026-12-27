@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: redis
+    tier: database
+spec:
+  replicas: 2
+  selector:
+    project: roboshop
+    component: redis
+    tier: database
+  serviceName: "mysql-headless"
+  template:
+    metadata:
+      project: roboshop
+      component: redis
+      tier: database
+    spec:
+      containers:
+        - name: mysql
+          image: yeshwanthgosi/mysql:v1
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+  volumeClaimTemplates:
+    - metadata:
+        name: mysql-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: roboshop-ebs
+        resources:
+          requests:
+            storage: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-headless
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: redis
+    tier: database
+spec:
+  clusterIP: None
+  selector:
+    project: roboshop
+    component: redis
+    tier: database
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: redis
+    tier: database
+spec:
+  selector:
+    project: roboshop
+    component: redis
+    tier: database
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306
+
+

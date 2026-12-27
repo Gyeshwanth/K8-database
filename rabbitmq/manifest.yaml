@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: rabbitmq
+    tier: database
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: roboshop
+      component: rabbitmq
+      tier: database
+  template:
+    metadata:
+      project: roboshop
+      component: rabbitmq
+      tier: database
+    spec:
+      containers:
+        - name: rabbitmq
+          image: yeshwanthgosi/rabbitmq:v1
+          volumeMounts:
+            - name: rabbitmq-data
+              mountPath: /var/lib/rabbitmq
+  
+  volumeClaimTemplates:
+    - metadata:
+        name: rabbitmq-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: roboshop-ebs
+        resources:
+          requests:
+            storage: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-headless
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: rabbitmq
+    tier: database
+spec:
+  selector:
+    project: roboshop
+    component: rabbitmq
+    tier: database
+  clusterIP: None
+  ports:
+    - protocol: TCP
+      port: 5672
+      targetPort: 5672
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: rabbitmq
+    tier: database
+spec:
+  selector:
+    project: roboshop
+    component: rabbitmq
+    tier: database
+  ports:
+    - protocol: TCP
+      port: 5672
+      targetPort: 5672
+
