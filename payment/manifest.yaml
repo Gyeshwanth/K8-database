@@ -5,7 +5,7 @@ metadata:
   namespace: roboshop
   labels:
     project: roboshop
-    component: shipping
+    component: payment
     tier: backend
 data:
     CART_HOST: "cart"
@@ -21,20 +21,20 @@ metadata:
   namespace: roboshop
   labels:
     project: roboshop
-    component: shipping
+    component: payment
     tier: backend
 spec:
   replicas: 2
   selector:
     matchLabels:
       project: roboshop
-      component: shipping
+      component: payment
       tier: backend
   template:
     metadata:
       labels:
         project: roboshop
-        component: user
+        component: payment
         tier: backend
     spec:
       containers:
@@ -58,12 +58,12 @@ metadata:
   namespace: roboshop
   labels:
     project: roboshop
-    component: shipping
+    component: payment
     tier: backend
 spec:
   selector:
     project: roboshop
-    component: shipping
+    component: payment
     tier: backend
   ports:
     - protocol: TCP
